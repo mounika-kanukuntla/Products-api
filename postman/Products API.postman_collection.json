@@ -1,0 +1,59 @@
+
+{
+  "info": {
+    "_postman_id": "products-api-collection",
+    "name": "Products API (Go, Mock)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Root",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] } }
+    },
+    {
+      "name": "List products (GET)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api","products"] } }
+    },
+    {
+      "name": "Get product by id (GET)",
+      "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/api/products/p_1001", "host": ["{{baseUrl}}"], "path": ["api","products","p_1001"] } }
+    },
+    {
+      "name": "Create product (POST)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\":\"Laptop Stand\",\n  \"description\":\"Adjustable stand\",\n  \"price\":1999,\n  \"currency\":\"INR\",\n  \"stock\":20,\n  \"category\":\"accessories\",\n  \"images\":[]\n}"
+        },
+        "url": { "raw": "{{baseUrl}}/api/products", "host": ["{{baseUrl}}"], "path": ["api","products"] }
+      }
+    },
+    {
+      "name": "Replace product (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"name\":\"Mech Keyboard Pro\",\n  \"description\":\"Hot-swappable\",\n  \"price\":5999,\n  \"currency\":\"INR\",\n  \"stock\":10,\n  \"category\":\"accessories\",\n  \"images\":[]\n}" },
+        "url": { "raw": "{{baseUrl}}/api/products/p_1002", "host": ["{{baseUrl}}"], "path": ["api","products","p_1002"] }
+      }
+    },
+    {
+      "name": "Partial update (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"stock\": 40,\n  \"price\": 2799\n}" },
+        "url": { "raw": "{{baseUrl}}/api/products/p_1003", "host": ["{{baseUrl}}"], "path": ["api","products","p_1003"] }
+      }
+    },
+    {
+      "name": "Delete product (DELETE)",
+      "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/api/products/p_1003", "host": ["{{baseUrl}}"], "path": ["api","products","p_1003"] } }
+    }
+  ]
+}
